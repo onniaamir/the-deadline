@@ -1,0 +1,282 @@
+:root {
+  --paper:   #f5efe2;
+  --paper-2: #fffaf0;
+  --ink:     #2b2820;
+  --ink-2:   #3a3328;
+  --muted:   #8a7858;
+  --rule:    #c9bc9c;
+  --rule-2:  #ebe1c9;
+  --red-ink: #9e3a1e;
+  --tint:    #ece2c8;
+  --mono:    "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --serif:   "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  min-height: 100vh;
+}
+
+#root { min-height: 100vh; }
+
+/* ── Typography ── */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ── Buttons ── */
+.ghost-btn {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 6px 10px;
+  background: transparent; border: 1px solid var(--rule);
+  color: var(--ink-2); border-radius: 3px; cursor: pointer;
+  transition: background .12s, border-color .12s;
+}
+.ghost-btn:hover { background: var(--paper-2); border-color: var(--ink-2); }
+
+.primary-btn {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.10em;
+  text-transform: uppercase; padding: 8px 16px;
+  background: var(--ink); color: var(--paper);
+  border: 1.5px solid var(--ink); border-radius: 3px; cursor: pointer;
+  transition: opacity .12s;
+}
+.primary-btn:hover { opacity: 0.85; }
+
+.danger-btn {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.10em;
+  text-transform: uppercase; padding: 6px 12px;
+  background: transparent; color: var(--red-ink);
+  border: 1px solid #e9b9a3; border-radius: 3px; cursor: pointer;
+  transition: background .12s;
+}
+.danger-btn:hover { background: #fbece5; }
+
+.icon-btn {
+  width: 32px; height: 32px; border-radius: 4px; background: transparent;
+  border: 1px solid var(--rule-2); cursor: pointer; color: var(--muted);
+  font-size: 14px; display: inline-flex; align-items: center; justify-content: center;
+  transition: background .12s, color .12s;
+}
+.icon-btn:hover { background: var(--paper-2); color: var(--ink); }
+
+.deadline-word-btn {
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-style: inherit;
+  text-decoration: none;
+  opacity: 1;
+  transition: color .12s;
+}
+.deadline-word-btn:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.deadline-word-btn:focus-visible {
+  outline: 1px solid var(--red-ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.deadline-word-btn--today {
+  color: inherit;
+}
+
+/* ── View chips ── */
+.view-chip {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.10em;
+  text-transform: uppercase; padding: 7px 12px;
+  background: transparent; border: 1px solid var(--rule);
+  color: var(--muted); border-radius: 999px; cursor: pointer;
+  transition: background .12s, color .12s, border-color .12s;
+}
+.view-chip:hover { color: var(--ink); border-color: var(--ink-2); }
+.view-chip--on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ── Active filters ── */
+.active-filter-bar {
+  position: relative;
+  z-index: 2;
+  padding: 0 64px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  --filter-color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  max-width: 100%;
+  padding: 5px 6px 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--filter-color) 40%, var(--rule));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--filter-color) 8%, var(--paper-2));
+  color: var(--filter-color);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.filter-chip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--filter-color);
+  flex: 0 0 auto;
+}
+
+.filter-chip__clear {
+  width: 20px;
+  height: 20px;
+  border: 1px solid color-mix(in srgb, var(--filter-color) 24%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper-2) 80%, white);
+  color: var(--filter-color);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  transition: background .12s, border-color .12s, transform .12s;
+}
+.filter-chip__clear:hover {
+  background: var(--paper);
+  border-color: var(--filter-color);
+  transform: scale(1.04);
+}
+
+/* ── Encouragement card ── */
+.encourage {
+  padding: 14px 18px; border-radius: 3px; max-width: 360px;
+  border: 1px solid var(--rule-2); background: var(--paper-2);
+}
+.encourage--good   { background: #eef3e9; border-color: #c4d4b3; color: #2c4623; }
+.encourage--good   .eyebrow { color: #4a6b35; }
+.encourage--warn   { background: #fbece5; border-color: #e9b9a3; color: #5a2410; }
+.encourage--warn   .eyebrow { color: #9e3a1e; }
+.encourage--focus  { background: #fcf3d9; border-color: #e5d199; color: #5c4416; }
+.encourage--focus  .eyebrow { color: #8a6a1a; }
+.encourage--calm   { background: var(--paper-2); border-color: var(--rule-2); color: var(--ink); }
+
+/* ── Timeline ── */
+.timeline-wrap { padding: 0 0 36px; overflow-x: auto; position: relative; z-index: 1; }
+.timeline-wrap::-webkit-scrollbar { height: 8px; }
+.timeline-wrap::-webkit-scrollbar-track { background: transparent; }
+.timeline-wrap::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }
+
+/* ── Milestone button ── */
+.milestone-btn { background: transparent; border: none; cursor: pointer; padding: 0; font: inherit; color: inherit; }
+.milestone-btn:focus-visible { outline: 2px solid var(--red-ink); outline-offset: 4px; border-radius: 4px; }
+
+/* ── Side sheet modal ── */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(20,16,10,0.34);
+  z-index: 50; display: flex; justify-content: flex-end;
+  animation: fadeIn .18s ease-out;
+}
+.modal-sheet {
+  width: min(580px, 94vw); height: 100vh; background: var(--paper);
+  box-shadow: -12px 0 40px rgba(0,0,0,0.18);
+  display: flex; flex-direction: column;
+  animation: slideIn .22s cubic-bezier(.2,.7,.2,1);
+  overflow-y: auto;
+}
+
+/* ── Centered form modal ── */
+.form-backdrop {
+  position: fixed; inset: 0; background: rgba(20,16,10,0.40);
+  z-index: 60; display: flex; align-items: flex-start; justify-content: center;
+  padding: 48px 24px;
+  animation: fadeIn .18s ease-out;
+  overflow-y: auto;
+}
+.form-sheet {
+  width: min(640px, 100%); background: var(--paper);
+  border-radius: 4px; box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+  animation: scaleIn .2s cubic-bezier(.2,.7,.2,1);
+}
+
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes scaleIn { from { transform: translateY(16px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ── Subtask rows ── */
+.subtask-row { transition: background .12s; }
+.subtask-row:hover { background: var(--paper-2); }
+
+/* ── Form inputs ── */
+.field-input {
+  width: 100%; font-family: var(--serif); font-size: 15px; color: var(--ink);
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: 3px;
+  padding: 10px 12px; outline: none; transition: border-color .15s;
+}
+.field-input:focus { border-color: var(--ink-2); }
+
+.field-textarea {
+  width: 100%; font-family: var(--serif); font-size: 15px; line-height: 1.5; color: var(--ink);
+  background: var(--paper-2); border: 1px solid var(--rule); border-radius: 3px;
+  padding: 10px 12px; outline: none; resize: vertical; transition: border-color .15s;
+}
+.field-textarea:focus { border-color: var(--ink-2); }
+
+/* ── Date input ── */
+input[type="date"] { color-scheme: light; }
+
+/* ── Add-track button (inside timeline) ── */
+.add-track-btn {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 3px 8px;
+  background: transparent; border: 1px dashed var(--rule);
+  color: var(--muted); border-radius: 3px; cursor: pointer;
+  transition: border-color .12s, color .12s;
+  white-space: nowrap;
+}
+.add-track-btn:hover { color: var(--ink); border-color: var(--ink-2); border-style: solid; }
+
+/* ── Month axis label (clickable to zoom) ── */
+.month-tick-btn {
+  position: absolute;
+  left: 5px;
+  bottom: 9px;
+  white-space: nowrap;
+  font-size: 10px;
+  background: transparent;
+  border: none;
+  padding: 2px 6px 2px 0;
+  margin: 0;
+  cursor: pointer;
+  color: var(--muted);
+  border-radius: 2px;
+  transition: color .12s, background .12s, padding .12s;
+}
+.month-tick-btn:hover {
+  color: var(--ink);
+  background: var(--paper-2);
+  padding: 2px 6px;
+}

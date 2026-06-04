@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local runtime data
+data/*.json
+!data/.gitkeep
+
+# Local environment and editor state
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/
+CLAUDE.md
+
+# Logs and caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+coverage/
